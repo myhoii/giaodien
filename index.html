@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXORA Technology — Giải pháp phần mềm doanh nghiệp</title>
+<!-- Google Analytics: chèn đoạn script GA4 (gtag.js) tại đây khi triển khai thật -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F9;
+    --bg-alt:#FFFFFF;
+    --ink:#0B1F3A;
+    --ink-soft:#57647A;
+    --accent:#12836B;
+    --accent-dark:#0C5F4E;
+    --accent-warm:#E8A33D;
+    --line:#E2E5EA;
+    --panel-bg:#0B1F3A;
+    --panel-text:#7FE7C4;
+    --radius:14px;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Manrope',sans-serif; color:var(--ink); font-weight:800; letter-spacing:-0.01em;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:''; width:7px; height:7px; border-radius:50%; background:var(--accent); box-shadow:0 0 0 4px rgba(18,131,107,0.15);}
+  section{padding:96px 0;}
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:13px 26px; border-radius:999px; font-weight:600; font-size:15px;
+    cursor:pointer; border:1px solid transparent; transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--ink); color:#fff;}
+  .btn-primary:hover{box-shadow:0 8px 20px rgba(11,31,58,0.25);}
+  .btn-ghost{border-color:var(--line); color:var(--ink); background:var(--bg-alt);}
+  .btn-ghost:hover{border-color:var(--ink);}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(246,247,249,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{display:flex; align-items:center; justify-content:space-between; height:76px;}
+  .logo{display:flex; align-items:center; gap:10px; font-family:'Manrope',sans-serif; font-weight:800; font-size:19px;}
+  .logo .dot{width:10px; height:10px; border-radius:3px; background:var(--accent);}
+  .navlinks{display:flex; gap:32px; font-size:14.5px; font-weight:500;}
+  .navlinks a{color:var(--ink-soft); position:relative; padding:4px 0;}
+  .navlinks a:hover{color:var(--ink);}
+  .navcta{display:flex; align-items:center; gap:12px;}
+  .navcta .btn{padding:10px 20px; font-size:14px;}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; cursor:pointer; background:none; border:none;}
+  .menu-toggle span{width:24px; height:2px; background:var(--ink);}
+
+  /* HERO */
+  .hero{padding-top:76px; padding-bottom:60px;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:64px; align-items:center; padding-top:56px;}
+  .hero h1{font-size:clamp(34px,4.4vw,54px); line-height:1.08; margin-bottom:22px;}
+  .hero h1 .accent{color:var(--accent);}
+  .hero p.lead{font-size:17.5px; color:var(--ink-soft); max-width:480px; margin-bottom:32px;}
+  .hero-actions{display:flex; gap:14px; margin-bottom:44px;}
+  .hero-clients{display:flex; gap:28px; align-items:center; font-size:13px; color:var(--ink-soft); flex-wrap:wrap;}
+  .hero-clients b{color:var(--ink); font-family:'JetBrains Mono',monospace; font-weight:500;}
+
+  /* STATUS PANEL (signature element) */
+  .panel{
+    background:var(--panel-bg); border-radius:20px; padding:28px;
+    box-shadow:0 30px 60px -20px rgba(11,31,58,0.45);
+    position:relative; overflow:hidden;
+  }
+  .panel::after{
+    content:''; position:absolute; inset:0;
+    background-image:radial-gradient(circle at 1px 1px, rgba(127,231,196,0.10) 1px, transparent 0);
+    background-size:22px 22px; pointer-events:none;
+  }
+  .panel-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:22px; position:relative;}
+  .panel-head .tabs{display:flex; gap:6px;}
+  .panel-head .tabs span{width:9px; height:9px; border-radius:50%; background:rgba(255,255,255,0.18);}
+  .panel-head .label{font-family:'JetBrains Mono',monospace; color:rgba(255,255,255,0.5); font-size:12px;}
+  .panel-title{color:#fff; font-family:'JetBrains Mono',monospace; font-size:13.5px; margin-bottom:18px; position:relative;}
+  .panel-title .ok{color:var(--panel-text);}
+  .metrics{display:grid; grid-template-columns:1fr 1fr; gap:14px; position:relative;}
+  .metric{background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:12px; padding:16px;}
+  .metric .num{font-family:'Manrope',sans-serif; font-weight:800; font-size:26px; color:#fff;}
+  .metric .num span{color:var(--panel-text); font-size:16px;}
+  .metric .lbl{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:rgba(255,255,255,0.5); margin-top:4px; text-transform:uppercase; letter-spacing:0.06em;}
+  .panel-log{margin-top:18px; border-top:1px solid rgba(255,255,255,0.08); padding-top:16px; position:relative;}
+  .panel-log div{font-family:'JetBrains Mono',monospace; font-size:12px; color:rgba(255,255,255,0.55); display:flex; gap:10px; padding:4px 0;}
+  .panel-log div .t{color:rgba(255,255,255,0.3); width:52px; flex-shrink:0;}
+  .panel-log div .ok-dot{color:var(--panel-text);}
+
+  /* SECTION HEAD */
+  .sec-head{max-width:620px; margin-bottom:52px;}
+  .sec-head h2{font-size:clamp(26px,3vw,36px); margin-bottom:14px;}
+  .sec-head p{color:var(--ink-soft); font-size:16px;}
+
+  /* ABOUT */
+  .about{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.1fr; gap:60px; align-items:center;}
+  .about-visual{
+    aspect-ratio:4/3; border-radius:18px;
+    background:linear-gradient(135deg, var(--ink) 0%, var(--accent-dark) 100%);
+    position:relative; overflow:hidden;
+  }
+  .about-visual svg{position:absolute; inset:0; width:100%; height:100%;}
+  .about-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; margin-top:36px;}
+  .about-stats div b{display:block; font-family:'Manrope',sans-serif; font-size:28px; font-weight:800; color:var(--ink);}
+  .about-stats div span{font-size:13px; color:var(--ink-soft);}
+
+  /* SERVICES */
+  .svc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:20px;}
+  .svc-card{
+    background:var(--bg-alt); border:1px solid var(--line); border-radius:16px; padding:26px;
+    transition:border-color .15s ease, transform .15s ease;
+  }
+  .svc-card:hover{border-color:var(--accent); transform:translateY(-3px);}
+  .svc-tag{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--accent); margin-bottom:16px; display:block;}
+  .svc-icon{width:38px; height:38px; margin-bottom:18px; color:var(--ink);}
+  .svc-card h3{font-size:17px; margin-bottom:10px;}
+  .svc-card p{font-size:14px; color:var(--ink-soft);}
+
+  /* NEWS — changelog style */
+  .news{background:var(--bg-alt); border-top:1px solid var(--line); border-bottom:1px solid var(--line);}
+  .news-list{border-top:1px solid var(--line);}
+  .news-item{
+    display:grid; grid-template-columns:150px 1fr auto; gap:24px; align-items:start;
+    padding:26px 0; border-bottom:1px solid var(--line);
+  }
+  .news-item .hash{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink-soft);}
+  .news-item .hash .date{display:block; color:var(--ink); font-weight:500; margin-bottom:4px;}
+  .news-item h4{font-size:17px; margin-bottom:6px;}
+  .news-item p{font-size:14px; color:var(--ink-soft); max-width:520px;}
+  .news-item .cat{
+    font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.05em;
+    color:var(--accent); background:rgba(18,131,107,0.08); padding:6px 12px; border-radius:999px; white-space:nowrap; height:fit-content;
+  }
+  .news-cadence{font-family:'JetBrains Mono',monospace; font-size:12.5px; color:var(--ink-soft); margin-top:18px;}
+
+  /* CONTACT */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:56px;}
+  .form-group{margin-bottom:18px;}
+  .form-group label{display:block; font-size:13.5px; font-weight:600; margin-bottom:7px;}
+  .form-group input, .form-group textarea{
+    width:100%; padding:13px 15px; border:1px solid var(--line); border-radius:10px;
+    font-family:'Inter',sans-serif; font-size:14.5px; background:var(--bg-alt); color:var(--ink);
+  }
+  .form-group input:focus, .form-group textarea:focus{outline:2px solid var(--accent); outline-offset:1px; border-color:var(--accent);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  .contact-info{display:flex; flex-direction:column; gap:18px; margin-bottom:28px;}
+  .contact-info .row{display:flex; gap:14px; align-items:flex-start; font-size:14.5px;}
+  .contact-info .row b{display:block; font-size:13px; color:var(--ink-soft); font-weight:500;}
+  .map-embed{
+    border-radius:16px; overflow:hidden; border:1px solid var(--line); aspect-ratio:16/10; background:var(--bg);
+  }
+  .map-embed iframe{width:100%; height:100%; border:0;}
+
+  /* ZALO floating button */
+  .zalo-fab{
+    position:fixed; right:26px; bottom:26px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:#0068FF; color:#fff; display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 24px rgba(0,104,255,0.35); font-family:'Manrope',sans-serif; font-weight:800; font-size:13px;
+    animation:pulse 2.4s infinite;
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 10px 24px rgba(0,104,255,0.35), 0 0 0 0 rgba(0,104,255,0.35);}
+    70%{box-shadow:0 10px 24px rgba(0,104,255,0.35), 0 0 0 14px rgba(0,104,255,0);}
+    100%{box-shadow:0 10px 24px rgba(0,104,255,0.35), 0 0 0 0 rgba(0,104,255,0);}
+  }
+
+  /* FOOTER */
+  footer{background:var(--ink); color:rgba(255,255,255,0.65); padding:56px 0 28px;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:40px; margin-bottom:44px;}
+  footer h5{color:#fff; font-family:'Manrope',sans-serif; font-size:14px; margin-bottom:16px;}
+  footer .flogo{display:flex; align-items:center; gap:10px; color:#fff; font-family:'Manrope',sans-serif; font-weight:800; font-size:18px; margin-bottom:14px;}
+  footer .flogo .dot{width:9px; height:9px; border-radius:3px; background:var(--panel-text);}
+  footer p{font-size:14px; line-height:1.7; max-width:280px;}
+  footer ul{list-style:none;}
+  footer ul li{margin-bottom:10px; font-size:14px;}
+  footer ul li a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,0.1); padding-top:22px; display:flex; justify-content:space-between; font-size:12.5px; font-family:'JetBrains Mono',monospace; color:rgba(255,255,255,0.4); flex-wrap:wrap; gap:10px;}
+
+  @media (max-width:960px){
+    .hero-grid, .about-grid, .contact-grid{grid-template-columns:1fr;}
+    .about-grid{gap:36px;}
+    .svc-grid{grid-template-columns:1fr 1fr;}
+    .footer-grid{grid-template-columns:1fr 1fr; gap:28px;}
+    .navlinks, .navcta .btn-ghost{display:none;}
+    .menu-toggle{display:flex;}
+  }
+  @media (max-width:600px){
+    section{padding:64px 0;}
+    .svc-grid{grid-template-columns:1fr;}
+    .footer-grid{grid-template-columns:1fr;}
+    .news-item{grid-template-columns:1fr; gap:8px;}
+    .form-row{grid-template-columns:1fr;}
+    .about-stats{grid-template-columns:1fr 1fr;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>NEXORA<span style="color:var(--ink-soft); font-weight:500;">.tech</span></div>
+    <div class="navlinks">
+      <a href="#home">Trang chủ</a>
+      <a href="#about">Giới thiệu</a>
+      <a href="#services">Dịch vụ</a>
+      <a href="#news">Tin tức</a>
+      <a href="#contact">Liên hệ</a>
+    </div>
+    <div class="navcta">
+      <a href="#contact" class="btn btn-ghost">Liên hệ</a>
+      <a href="#contact" class="btn btn-primary">Yêu cầu báo giá</a>
+    </div>
+    <button class="menu-toggle" aria-label="Mở menu"><span></span><span></span><span></span></button>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow">Đối tác công nghệ doanh nghiệp</span>
+      <h1>Xây dựng phần mềm <span class="accent">vận hành ổn định</span>, tăng trưởng cùng doanh nghiệp bạn</h1>
+      <p class="lead">NEXORA phát triển hệ thống web, ứng dụng di động và giải pháp cloud cho doanh nghiệp vừa và lớn tại Việt Nam — từ ý tưởng đến vận hành.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary">Bắt đầu dự án</a>
+        <a href="#services" class="btn btn-ghost">Xem dịch vụ</a>
+      </div>
+      <div class="hero-clients">
+        <span><b>60+</b> dự án đã triển khai</span>
+        <span><b>99.9%</b> uptime cam kết</span>
+        <span><b>24/7</b> hỗ trợ kỹ thuật</span>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div class="tabs"><span></span><span></span><span></span></div>
+        <div class="label">system / status</div>
+      </div>
+      <div class="panel-title">$ nexora status --live <span class="ok">● all systems operational</span></div>
+      <div class="metrics">
+        <div class="metric"><div class="num">128<span>ms</span></div><div class="lbl">Response time</div></div>
+        <div class="metric"><div class="num">99.9<span>%</span></div><div class="lbl">Uptime tháng này</div></div>
+        <div class="metric"><div class="num">42</div><div class="lbl">Dự án đang chạy</div></div>
+        <div class="metric"><div class="num">6<span>y+</span></div><div class="lbl">Kinh nghiệm triển khai</div></div>
+      </div>
+      <div class="panel-log">
+        <div><span class="t">10:42</span><span class="ok-dot">✓</span> Deploy thành công — hệ thống CRM khách hàng A</div>
+        <div><span class="t">09:15</span><span class="ok-dot">✓</span> Backup dữ liệu định kỳ hoàn tất</div>
+        <div><span class="t">08:30</span><span class="ok-dot">✓</span> Kiểm tra bảo mật tự động — không phát hiện lỗi</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="wrap about-grid">
+    <div class="about-visual">
+      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1.4" fill="rgba(127,231,196,0.35)"/>
+          </pattern>
+        </defs>
+        <rect width="400" height="300" fill="url(#grid)"/>
+        <g stroke="rgba(127,231,196,0.55)" stroke-width="1.4" fill="none">
+          <line x1="70" y1="90" x2="180" y2="60"/>
+          <line x1="180" y1="60" x2="300" y2="110"/>
+          <line x1="180" y1="60" x2="150" y2="180"/>
+          <line x1="300" y1="110" x2="330" y2="220"/>
+          <line x1="150" y1="180" x2="90" y2="240"/>
+          <line x1="150" y1="180" x2="260" y2="220"/>
+        </g>
+        <g fill="#7FE7C4">
+          <circle cx="70" cy="90" r="5"/>
+          <circle cx="180" cy="60" r="6"/>
+          <circle cx="300" cy="110" r="5"/>
+          <circle cx="150" cy="180" r="6"/>
+          <circle cx="330" cy="220" r="4.5"/>
+          <circle cx="90" cy="240" r="4.5"/>
+          <circle cx="260" cy="220" r="4.5"/>
+        </g>
+      </svg>
+    </div>
+    <div>
+      <span class="eyebrow">Về NEXORA</span>
+      <h2>Đội ngũ kỹ sư phần mềm đồng hành cùng chiến lược số hoá của bạn</h2>
+      <p style="color:var(--ink-soft); font-size:16px; margin-bottom:8px;">Thành lập từ 2018, NEXORA tập trung xây dựng các hệ thống phần mềm cốt lõi cho doanh nghiệp: từ website doanh nghiệp, hệ thống quản trị nội bộ, đến nền tảng thương mại điện tử quy mô lớn.</p>
+      <p style="color:var(--ink-soft); font-size:16px;">Chúng tôi ưu tiên sự minh bạch trong quy trình, chất lượng mã nguồn và khả năng vận hành lâu dài — không chỉ bàn giao dự án mà đồng hành cùng bạn sau khi ra mắt.</p>
+      <div class="about-stats">
+        <div><b>60+</b><span>Dự án hoàn thành</span></div>
+        <div><b>35</b><span>Kỹ sư & chuyên gia</span></div>
+        <div><b>98%</b><span>Khách hàng quay lại</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Dịch vụ</span>
+      <h2>Giải pháp toàn diện, từ nền tảng đến vận hành</h2>
+      <p>Mỗi dịch vụ đi kèm quy trình rõ ràng và cam kết chất lượng theo tiêu chuẩn kỹ thuật hiện đại.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <span class="svc-tag">SVC-01 · Web</span>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v5"/></svg>
+        <h3>Phát triển Website & Hệ thống</h3>
+        <p>Xây dựng website doanh nghiệp, hệ thống quản trị nội dung, tích hợp Google Analytics và các công cụ đo lường.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-tag">SVC-02 · Mobile</span>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+        <h3>Ứng dụng di động</h3>
+        <p>Phát triển ứng dụng iOS/Android đồng bộ dữ liệu thời gian thực với hệ thống backend hiện có.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-tag">SVC-03 · Cloud</span>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 18a4 4 0 0 1-1-7.87 5 5 0 0 1 9.8-1.7A4.5 4.5 0 0 1 17 18H7Z"/></svg>
+        <h3>Hạ tầng & Giải pháp Cloud</h3>
+        <p>Thiết kế kiến trúc hệ thống, triển khai và giám sát hạ tầng đảm bảo khả năng mở rộng và uptime cao.</p>
+      </div>
+      <div class="svc-card">
+        <span class="svc-tag">SVC-04 · Consulting</span>
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/></svg>
+        <h3>Tư vấn chuyển đổi số</h3>
+        <p>Đánh giá hiện trạng CNTT, xây dựng lộ trình số hoá quy trình vận hành phù hợp ngân sách và mục tiêu.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="news" id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Tin tức & Cập nhật</span>
+      <h2>Nhật ký hoạt động từ đội ngũ NEXORA</h2>
+      <p>Cập nhật dự án, kiến thức kỹ thuật và tin tức công ty.</p>
+    </div>
+    <div class="news-list">
+      <div class="news-item">
+        <div class="hash"><span class="date">28/06/2026</span>#N-114</div>
+        <div>
+          <h4>NEXORA hoàn tất triển khai hệ thống CRM cho đối tác ngành bán lẻ</h4>
+          <p>Hệ thống giúp tối ưu quy trình chăm sóc khách hàng và đồng bộ dữ liệu đa kênh theo thời gian thực.</p>
+        </div>
+        <span class="cat">Dự án</span>
+      </div>
+      <div class="news-item">
+        <div class="hash"><span class="date">24/06/2026</span>#N-113</div>
+        <div>
+          <h4>5 tiêu chí lựa chọn đối tác phát triển phần mềm cho doanh nghiệp</h4>
+          <p>Những yếu tố kỹ thuật và vận hành doanh nghiệp cần cân nhắc trước khi hợp tác dài hạn.</p>
+        </div>
+        <span class="cat">Kiến thức</span>
+      </div>
+      <div class="news-item">
+        <div class="hash"><span class="date">21/06/2026</span>#N-112</div>
+        <div>
+          <h4>NEXORA mở rộng đội ngũ kỹ sư Cloud & DevOps</h4>
+          <p>Đầu tư nguồn lực nhằm đáp ứng nhu cầu triển khai hạ tầng quy mô lớn cho khách hàng doanh nghiệp.</p>
+        </div>
+        <span class="cat">Công ty</span>
+      </div>
+    </div>
+    <p class="news-cadence">// cập nhật đều đặn — 2 bài viết nội bộ mỗi tuần</p>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div>
+      <span class="eyebrow">Liên hệ</span>
+      <h2 style="margin-bottom:24px;">Trao đổi về dự án của bạn</h2>
+      <form onsubmit="event.preventDefault(); alert('Biểu mẫu demo — kết nối API backend (Node.js) để gửi dữ liệu thật.');">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="name">Họ và tên</label>
+            <input id="name" type="text" placeholder="Nguyễn Văn A" required>
+          </div>
+          <div class="form-group">
+            <label for="phone">Số điện thoại</label>
+            <input id="phone" type="tel" placeholder="09xx xxx xxx" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input id="email" type="email" placeholder="ban@congty.com" required>
+        </div>
+        <div class="form-group">
+          <label for="message">Nội dung</label>
+          <textarea id="message" rows="5" placeholder="Mô tả ngắn gọn về nhu cầu của bạn..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Gửi yêu cầu tư vấn</button>
+      </form>
+    </div>
+
+    <div>
+      <div class="contact-info">
+        <div class="row">
+          <div><b>Địa chỉ</b>Tầng 8, Toà nhà NEXORA, Quận 1, TP. Hồ Chí Minh</div>
+        </div>
+        <div class="row">
+          <div><b>Điện thoại</b>(028) 3xxx xxxx</div>
+        </div>
+        <div class="row">
+          <div><b>Email</b>contact@nexora.tech</div>
+        </div>
+      </div>
+      <div class="map-embed">
+        <iframe src="https://www.google.com/maps?q=Ho%20Chi%20Minh%20City&output=embed" loading="lazy" title="Bản đồ vị trí công ty"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<a href="https://zalo.me/" class="zalo-fab" target="_blank" rel="noopener" title="Chat qua Zalo">Zalo</a>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="flogo"><span class="dot"></span>NEXORA.tech</div>
+        <p>Đối tác công nghệ đồng hành cùng doanh nghiệp trong hành trình chuyển đổi số.</p>
+      </div>
+      <div>
+        <h5>Điều hướng</h5>
+        <ul>
+          <li><a href="#home">Trang chủ</a></li>
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#services">Dịch vụ</a></li>
+          <li><a href="#news">Tin tức</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Dịch vụ</h5>
+        <ul>
+          <li><a href="#services">Phát triển Web</a></li>
+          <li><a href="#services">Ứng dụng di động</a></li>
+          <li><a href="#services">Giải pháp Cloud</a></li>
+          <li><a href="#services">Tư vấn số hoá</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Liên hệ</h5>
+        <ul>
+          <li>contact@nexora.tech</li>
+          <li>(028) 3xxx xxxx</li>
+          <li>TP. Hồ Chí Minh</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 NEXORA Technology. All rights reserved.</span>
+      <span>build v2.6.0 · status: stable</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
